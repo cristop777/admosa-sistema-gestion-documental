@@ -1,0 +1,36 @@
+
+# Variables de entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Archivos temporales de pruebas y autenticación
+cookies.txt
+pass_post.txt
+login.json
+create-user.json
+create-area.json
+update-user.json
+update-area.json
+change-status.json
+
+# Almacenamiento privado: nunca versionar archivos de usuarios
+src/Admosa.Api/App_Data/PrivateFiles/
+
+# Archivos generados por .NET
+bin/
+obj/
+.vs/
+.vscode/
+TestResults/
+
+# Archivos de usuario
+*.user
+*.suo
+
+# Dependencias y compilación del frontend
+node_modules/
+dist/
+
+# Documento original de la prueba técnica
+/docs/*.pdf

@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Admosa.Api/Admosa.Api.csproj" />
+    <Project Path="src/Admosa.Application/Admosa.Application.csproj" />
+    <Project Path="src/Admosa.Domain/Admosa.Domain.csproj" />
+    <Project Path="src/Admosa.Infrastructure/Admosa.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Admosa.IntegrationTests/Admosa.IntegrationTests.csproj" />
+    <Project Path="tests/Admosa.UnitTests/Admosa.UnitTests.csproj" />
+  </Folder>
+</Solution>
