@@ -30,8 +30,35 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 // 2. Registro de servicios
 // ==========================================
 
+builder.Services.AddHttpClient();
+
 builder.Services.AddScoped<IFileAccessService, FileAccessService>();
-builder.Services.AddSingleton<IFileStorageService, LocalFileStorageService>();
+
+var storageProvider =
+    builder.Configuration["Storage:Provider"] ?? "Local";
+
+if (storageProvider.Equals(
+    "Supabase",
+    StringComparison.OrdinalIgnoreCase))
+{
+    builder.Services.AddSingleton<
+        IFileStorageService,
+        SupabaseFileStorageService>();
+}
+else if (storageProvider.Equals(
+    "Local",
+    StringComparison.OrdinalIgnoreCase))
+{
+    builder.Services.AddSingleton<
+        IFileStorageService,
+        LocalFileStorageService>();
+}
+else
+{
+    throw new InvalidOperationException(
+        $"Proveedor de almacenamiento no soportado: {storageProvider}");
+}
+
 builder.Services.AddScoped<IFileService, FileService>();
 builder.Services.AddScoped<AuditLogService>();
 

@@ -1,4 +1,3 @@
-
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
@@ -8,9 +7,8 @@ export default defineConfig({
     port: 5173,
     proxy: {
       "/api": {
-        target: "https://localhost:7068",
-        changeOrigin: true,
-        secure: false
+        target: "http://localhost:5287",
+        changeOrigin: true
       }
     }
   }
