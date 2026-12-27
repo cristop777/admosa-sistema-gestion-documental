@@ -1,4 +1,5 @@
 
+using Admosa.Api.Services;
 using System.Diagnostics;
 using System.Threading.RateLimiting;
 using Admosa.Api.Middleware;
@@ -116,7 +117,7 @@ builder.Services.AddRateLimiter(options =>
     options.AddPolicy("login", httpContext =>
     {
         var ipAddress =
-            httpContext.Connection.RemoteIpAddress?.ToString()
+            ClientIpAddressResolver.GetRemoteIp(httpContext)
             ?? "unknown";
 
         return RateLimitPartition.GetFixedWindowLimiter(

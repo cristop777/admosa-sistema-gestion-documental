@@ -1,4 +1,5 @@
 
+using Admosa.Api.Services;
 using System.Security.Claims;
 using Admosa.Application.Files;
 using Microsoft.AspNetCore.Authorization;
@@ -204,7 +205,7 @@ public class FilesController : ControllerBase
 
     private string GetSourceIp()
     {
-        return HttpContext.Connection.RemoteIpAddress?.ToString()
+        return ClientIpAddressResolver.GetAuditClientIp(HttpContext)
             ?? "Unknown";
     }
 }

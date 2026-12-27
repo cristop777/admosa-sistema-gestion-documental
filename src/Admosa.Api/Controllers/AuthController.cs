@@ -1,4 +1,5 @@
 
+using Admosa.Api.Services;
 using Admosa.Domain.Enums;
 using Admosa.Infrastructure.Files;
 using Admosa.Infrastructure.Identity;
@@ -38,8 +39,7 @@ public class AuthController : ControllerBase
     public async Task<IActionResult> Login(
         [FromBody] LoginRequest request)
     {
-        var ipAddress = HttpContext.Connection
-            .RemoteIpAddress?.ToString();
+        var ipAddress = ClientIpAddressResolver.GetAuditClientIp(HttpContext);
 
         var user = await _userManager.FindByEmailAsync(
             request.Email);
@@ -163,7 +163,7 @@ public class AuthController : ControllerBase
                 user.Id,
                 user.FullName,
                 AuditAction.Logout,
-                HttpContext.Connection.RemoteIpAddress?.ToString());
+                ClientIpAddressResolver.GetAuditClientIp(HttpContext));
         }
 
         await _signInManager.SignOutAsync();
