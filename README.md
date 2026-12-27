@@ -51,7 +51,7 @@ ADMOSA/
 ├── database/
 ├── docs/
 ├── Documentacion_Tecnica/
-│   ├── ADMOSA_Manual_Tecnico_v1.pdf
+│   ├── ADMOSA_Manual_Tecnico_v1_2.pdf
 │   ├── ADMOSA_Manual_Usuario_v1.pdf
 │   ├── ADMOSA_Plan_Coordinacion_v1.pdf
 │   ├── ADMOSA_Backlog_y_Seguimiento_v1.xlsx
@@ -288,7 +288,7 @@ El archivo `Documentacion_Tecnica/Usuarios.xlsx` contiene las cuentas, correos, 
 
 La carpeta `Documentacion_Tecnica/` contiene:
 
-- `ADMOSA_Manual_Tecnico_v1.pdf`: arquitectura, tecnologías, seguridad y operación.
+- `ADMOSA_Manual_Tecnico_v1_2.pdf`: arquitectura, tecnologías, seguridad, operación, validaciones funcionales y resultados de CI/CD.
 - `ADMOSA_Manual_Usuario_v1.pdf`: guía de uso de la plataforma.
 - `ADMOSA_Plan_Coordinacion_v1.pdf`: planificación de referencia, coordinación y estrategia de pruebas.
 - `ADMOSA_Backlog_y_Seguimiento_v1.xlsx`: historias, criterios de aceptación, dependencias y estado técnico conocido.
