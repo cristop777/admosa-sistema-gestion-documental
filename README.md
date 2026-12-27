@@ -51,10 +51,10 @@ ADMOSA/
 ├── database/
 ├── docs/
 ├── Documentacion_Tecnica/
-│   ├── ADMOSA_Manual_Tecnico_v1_2.pdf
+│   ├── ADMOSA_Manual_Tecnico_v1_3.pdf
 │   ├── ADMOSA_Manual_Usuario_v1.pdf
-│   ├── ADMOSA_Plan_Coordinacion_v1.pdf
-│   ├── ADMOSA_Backlog_y_Seguimiento_v1.xlsx
+│   ├── ADMOSA_Plan_Coordinacion_v1_1.pdf
+│   ├── ADMOSA_Backlog_y_Seguimiento_v1_1.xlsx
 │   └── Usuarios.xlsx
 ├── src/
 │   ├── Admosa.Api/
@@ -288,10 +288,10 @@ El archivo `Documentacion_Tecnica/Usuarios.xlsx` contiene las cuentas, correos, 
 
 La carpeta `Documentacion_Tecnica/` contiene:
 
-- `ADMOSA_Manual_Tecnico_v1_2.pdf`: arquitectura, tecnologías, seguridad, operación, validaciones funcionales y resultados de CI/CD.
+- `ADMOSA_Manual_Tecnico_v1_3.pdf`: arquitectura, tecnologías, seguridad, operación, validaciones funcionales y resultados de CI/CD.
 - `ADMOSA_Manual_Usuario_v1.pdf`: guía de uso de la plataforma.
-- `ADMOSA_Plan_Coordinacion_v1.pdf`: planificación de referencia, coordinación y estrategia de pruebas.
-- `ADMOSA_Backlog_y_Seguimiento_v1.xlsx`: historias, criterios de aceptación, dependencias y estado técnico conocido.
+- `ADMOSA_Plan_Coordinacion_v1_1.pdf`: planificación de referencia, coordinación y estrategia de pruebas.
+- `ADMOSA_Backlog_y_Seguimiento_v1_1.xlsx`: historias, criterios de aceptación, dependencias y estado técnico conocido.
 - `Usuarios.xlsx`: matriz de cuentas de prueba, correos, roles y contraseñas para el entorno de evaluación.
 
 Las estimaciones y sprints del plan de coordinación son una propuesta de referencia; no representan horas ni un registro histórico de trabajo ejecutado por un equipo de cuatro personas.
