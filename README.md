@@ -1,297 +1,370 @@
-# ADMOSA â€“ Plataforma de gestiÃ³n segura de archivos
+ADMOSA – Plataforma de Gestión Segura de Archivos
 
-## 1. DescripciÃ³n
+Aplicación web para la gestión, almacenamiento y control de acceso seguro a archivos mediante roles y áreas organizacionales.
 
-ADMOSA es una aplicaciÃ³n web para la gestiÃ³n segura de archivos, con control de acceso basado en roles y Ã¡reas organizacionales.
+<p align="center">
+  <img src="https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet" alt=".NET 10">
+  <img src="https://img.shields.io/badge/React-19-61DAFB?logo=react" alt="React 19">
+  <img src="https://img.shields.io/badge/PostgreSQL-18-4169E1?logo=postgresql" alt="PostgreSQL 18">
+  <img src="https://img.shields.io/badge/Docker-Enabled-2496ED?logo=docker" alt="Docker">
+  <img src="https://img.shields.io/badge/Status-Evaluation-orange" alt="Evaluation">
+</p>---
 
-Permite iniciar y cerrar sesiÃ³n, cargar, consultar, buscar, descargar y eliminar archivos de forma lÃ³gica, consultar auditorÃ­a segÃºn permisos y administrar usuarios y Ã¡reas mediante el rol administrador.
+🌐 Ambiente de evaluación
 
-Este repositorio corresponde a una prueba tÃ©cnica de arquitectura, coordinaciÃ³n y desarrollo de sistemas.
+Recurso| Enlace
+Aplicación web| "ADMOSA Web" (https://admosa-web.onrender.com)
+API REST| "ADMOSA API" (https://admosa-api.onrender.com)
+Health Check| "Estado de la API" (https://admosa-api.onrender.com/api/health)
 
-## 2. Estado del proyecto
+«Importante: Este proyecto corresponde a una prueba técnica de arquitectura, coordinación y desarrollo de sistemas. El ambiente desplegado es exclusivamente de evaluación y no representa una plataforma productiva de alta disponibilidad ni ofrece un SLA. No utilizar información personal ni documentos reales.»
 
-| Componente | Estado conocido |
-|---|---|
-| Backend | ASP.NET Core .NET 10; compilaciÃ³n validada |
-| Frontend | React 19 + Vite; build de producciÃ³n validado |
-| Base de datos | PostgreSQL 18 administrado en Neon |
-| Almacenamiento desplegado | Supabase Storage, bucket privado |
-| Almacenamiento local | Proveedor local disponible para desarrollo |
-| Migraciones | Migraciones EF Core versionadas |
-| Pruebas | Pruebas unitarias e integraciÃ³n implementadas; ejecutar `dotnet test` para verificar el estado actual |
-| Contenedores | Dockerfile de API validado mediante build local |
-| Despliegue | API y frontend desplegados en Render; endpoint de salud validado previamente |
+---
 
-**Ambiente de evaluaciÃ³n:**
-- Frontend: https://admosa-web.onrender.com
-- API: https://admosa-api.onrender.com
-- Health check: https://admosa-api.onrender.com/api/health
+📋 1. Descripción del proyecto
 
-El ambiente es de evaluaciÃ³n tÃ©cnica. No representa una plataforma productiva de alta disponibilidad ni ofrece un SLA. No cargar informaciÃ³n personal ni documentos reales.
+ADMOSA es una aplicación web diseñada para la gestión segura de archivos, implementando un modelo de control de acceso basado en roles (RBAC) y áreas organizacionales.
 
-## 3. TecnologÃ­as
+La plataforma permite:
 
-| Componente | TecnologÃ­a |
-|---|---|
-| Backend | ASP.NET Core .NET 10 |
-| Frontend | React 19 + Vite |
-| Base de datos | PostgreSQL 18 |
-| ORM | Entity Framework Core |
-| AutenticaciÃ³n | ASP.NET Core Identity con cookie segura |
-| Almacenamiento de archivos | Supabase Storage privado en evaluaciÃ³n; proveedor local para desarrollo |
-| Contenedores | Docker |
-| Pruebas | xUnit |
-| Control de versiones | Git y GitHub |
-| API / salud | ASP.NET Core Web API; endpoint `/api/health` |
+- Autenticación de usuarios mediante inicio y cierre de sesión.
+- Carga y almacenamiento privado de archivos.
+- Consulta, búsqueda y descarga de documentos.
+- Eliminación lógica de archivos.
+- Control de acceso según roles, propietarios y áreas organizacionales.
+- Consulta de registros de auditoría según permisos.
+- Administración de usuarios y áreas mediante el rol administrador.
 
-## 4. Estructura del repositorio
+El sistema prioriza la separación de responsabilidades, la seguridad de la información, la trazabilidad de operaciones y la mantenibilidad de la solución.
 
-```text
+🏗️ 2. Arquitectura y tecnologías
+
+Stack tecnológico
+
+Componente| Tecnología
+Backend| ASP.NET Core .NET 10
+Frontend| React 19 + Vite
+Base de datos| PostgreSQL 18
+ORM| Entity Framework Core
+Autenticación| ASP.NET Core Identity
+Sesiones| Cookies seguras
+Almacenamiento| Supabase Storage privado
+Almacenamiento local| Proveedor Local
+Contenedores| Docker
+Pruebas| xUnit
+Control de versiones| Git / GitHub
+CI/CD| GitHub Actions
+Despliegue| Render
+Base de datos desplegada| Neon
+
+Arquitectura por capas
+
+La solución utiliza una arquitectura organizada en proyectos independientes:
+
+Capa| Responsabilidad
+Domain| Entidades y reglas del dominio.
+Application| Contratos y reglas de aplicación.
+Infrastructure| Persistencia, Identity, auditoría y almacenamiento.
+API| Endpoints HTTP, autenticación, autorización y middleware.
+Frontend| Interfaz de usuario desarrollada con React.
+
+Flujo general de arquitectura
+
+                 ┌──────────────────────┐
+                 │       Usuario        │
+                 └──────────┬───────────┘
+                            │
+                            ▼
+                 ┌──────────────────────┐
+                 │    React + Vite      │
+                 │      Frontend        │
+                 └──────────┬───────────┘
+                            │ HTTPS
+                            ▼
+                 ┌──────────────────────┐
+                 │   ASP.NET Core API   │
+                 │   Authentication     │
+                 │   Authorization      │
+                 └──────────┬───────────┘
+                            │
+              ┌─────────────┼─────────────┐
+              │             │             │
+              ▼             ▼             ▼
+        ┌───────────┐ ┌───────────┐ ┌────────────┐
+        │ PostgreSQL│ │  Supabase │ │  Auditoría │
+        │           │ │  Storage  │ │            │
+        └───────────┘ └───────────┘ └────────────┘
+
+📁 3. Estructura del repositorio
+
 ADMOSA/
-â”œâ”€â”€ database/
-â”œâ”€â”€ docs/
-â”œâ”€â”€ Documentacion_Tecnica/
-â”‚   â”œâ”€â”€ ADMOSA_Manual_Tecnico_v1_4.pdf
-â”‚   â”œâ”€â”€ ADMOSA_Manual_Usuario_v1.pdf
-â”‚   â”œâ”€â”€ ADMOSA_Plan_Coordinacion_v1_1.pdf
-â”‚   â”œâ”€â”€ ADMOSA_Backlog_y_Seguimiento_v1_1.xlsx
-â”‚   â””â”€â”€ Usuarios.xlsx
-â”œâ”€â”€ src/
-â”‚   â”œâ”€â”€ Admosa.Api/
-â”‚   â”œâ”€â”€ Admosa.Application/
-â”‚   â”œâ”€â”€ Admosa.Domain/
-â”‚   â”œâ”€â”€ Admosa.Infrastructure/
-â”‚   â””â”€â”€ admosa-web/
-â”œâ”€â”€ tests/
-â”‚   â”œâ”€â”€ Admosa.UnitTests/
-â”‚   â””â”€â”€ Admosa.IntegrationTests/
-â”œâ”€â”€ docker-compose.yml
-â”œâ”€â”€ .env.example
-â”œâ”€â”€ .gitignore
-â””â”€â”€ Admosa.slnx
-```
+│
+├── database/
+│
+├── docs/
+│   ├── architecture/
+│   ├── security/
+│   └── decisions/
+│
+├── Documentacion_Tecnica/
+│   ├── ADMOSA_Manual_Tecnico_v1_4.pdf
+│   ├── ADMOSA_Manual_Usuario_v1.pdf
+│   ├── ADMOSA_Plan_Coordinacion_v1_1.pdf
+│   ├── ADMOSA_Backlog_y_Seguimiento_v1_1.xlsx
+│   └── Usuarios.xlsx
+│
+├── src/
+│   ├── Admosa.Api/
+│   ├── Admosa.Application/
+│   ├── Admosa.Domain/
+│   ├── Admosa.Infrastructure/
+│   └── admosa-web/
+│
+├── tests/
+│   ├── Admosa.UnitTests/
+│   └── Admosa.IntegrationTests/
+│
+├── docker-compose.yml
+├── .env.example
+├── .gitignore
+└── Admosa.slnx
 
-Responsabilidades principales:
+⚙️ 4. Requisitos previos
 
-- **Domain:** entidades y reglas del dominio.
-- **Application:** contratos y reglas de aplicaciÃ³n.
-- **Infrastructure:** persistencia, Identity, auditorÃ­a y proveedores de almacenamiento.
-- **API:** endpoints HTTP, autenticaciÃ³n, autorizaciÃ³n y middleware.
-- **admosa-web:** interfaz web React.
-- **tests:** pruebas unitarias y de integraciÃ³n.
-- **docs:** arquitectura, modelo de datos, permisos, amenazas, decisiones y operaciÃ³n.
-- **Documentacion_Tecnica:** manuales, plan de coordinaciÃ³n, backlog y cuentas de prueba para la evaluaciÃ³n.
+Para ejecutar el proyecto localmente se requiere:
 
-## 5. Requisitos previos
+- ".NET SDK 10" (https://dotnet.microsoft.com/download/dotnet/10.0)
+- "Node.js" (https://nodejs.org/)
+- "Docker Desktop" (https://www.docker.com/products/docker-desktop/)
+- "Git" (https://git-scm.com/)
+- Visual Studio Code (recomendado).
 
-Instalar:
+🚀 5. Instalación y configuración local
 
-- .NET SDK 10.
-- Node.js y npm.
-- Docker Desktop.
-- Git.
-- Acceso al repositorio.
+5.1. Clonar el repositorio
 
-## 6. ConfiguraciÃ³n local
+git clone <URL_DEL_REPOSITORIO>
+cd ADMOSA
 
-### 6.1. Preparar variables de entorno
+5.2. Configurar variables de entorno
 
-Desde la raÃ­z del repositorio:
+Desde la raíz del proyecto:
 
-```powershell
 Copy-Item .env.example .env
-```
 
-Editar `.env` y establecer una contraseÃ±a local para PostgreSQL. No compartir ni versionar este archivo.
+Editar el archivo ".env" y establecer los valores locales correspondientes.
 
-### 6.2. Iniciar PostgreSQL
+No compartir ni versionar este archivo.
 
-```powershell
+5.3. Iniciar PostgreSQL con Docker
+
 docker compose up -d
 docker compose ps
-```
 
-Confirmar que el servicio de base de datos estÃ© en ejecuciÃ³n.
+Verificar que el contenedor de PostgreSQL esté en ejecución.
 
-### 6.3. Configurar User Secrets para la API
+5.4. Configurar User Secrets
 
-Inicializar User Secrets:
+Inicializar los secretos de la API:
 
-```powershell
 dotnet user-secrets init --project .\src\Admosa.Api
-```
 
-Configurar la cadena de conexiÃ³n local. Sustituir el marcador por los valores locales definidos para PostgreSQL:
+Configurar la cadena de conexión:
 
-```powershell
 dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Port=5432;Database=admosa_db;Username=admosa_user;Password=[PASSWORD_LOCAL]" --project .\src\Admosa.Api
-```
 
-En entorno `Development`, configurar tambiÃ©n las contraseÃ±as de las cuentas de prueba mediante las claves `Seed:Passwords:*` que consume el seeder. Usar contraseÃ±as ficticias y no incluirlas en Git ni en este documento.
+Configurar también las contraseñas ficticias de las cuentas de prueba mediante las claves "Seed:Passwords:*" utilizadas por el seeder.
 
-### 6.4. Configurar proveedor de almacenamiento
+5.5. Configurar almacenamiento
 
-Para desarrollo local, seleccionar el proveedor `Local` mediante configuraciÃ³n de usuario/entorno y establecer la ruta privada local requerida por la aplicaciÃ³n.
+Para desarrollo local:
 
-Para el entorno desplegado se utiliza `Supabase`. Configurar los siguientes nombres de variables en el entorno correspondiente:
+- Proveedor: "Local".
+- Configurar la ruta privada de almacenamiento requerida por la aplicación.
 
-| Variable | Uso |
-|---|---|
-| `Storage__Provider` | `Local` o `Supabase` |
-| `Storage__SupabaseUrl` | URL del proyecto Supabase |
-| `Storage__SupabaseBucket` | Nombre del bucket privado |
-| `Storage__SupabaseSecretKey` | Clave secreta del proveedor; nunca publicar |
-| `ConnectionStrings__DefaultConnection` | Cadena PostgreSQL |
-| `ASPNETCORE_ENVIRONMENT` | Entorno de ejecuciÃ³n |
+Para el ambiente desplegado:
 
-Los valores sensibles se deben almacenar en User Secrets o en la configuraciÃ³n segura del proveedor de despliegue. Nunca guardar claves reales, contraseÃ±as ni cadenas de conexiÃ³n en el repositorio, capturas o documentaciÃ³n.
+- Proveedor: "Supabase".
+- Bucket privado.
+- Credenciales configuradas mediante variables de entorno seguras.
 
-## 7. Migraciones de base de datos
+Variables de configuración:
 
-Aplicar las migraciones existentes:
+Variable| Descripción
+"Storage__Provider"| Proveedor de almacenamiento.
+"Storage__SupabaseUrl"| URL del proyecto Supabase.
+"Storage__SupabaseBucket"| Bucket privado.
+"Storage__SupabaseSecretKey"| Clave secreta de Supabase.
+"ConnectionStrings__DefaultConnection"| Conexión PostgreSQL.
+"ASPNETCORE_ENVIRONMENT"| Entorno de ejecución.
 
-```powershell
+Nunca incluir credenciales reales en GitHub.
+
+5.6. Aplicar migraciones
+
 dotnet ef database update --project .\src\Admosa.Infrastructure --startup-project .\src\Admosa.Api
-```
 
-El comando requiere una versiÃ³n compatible de `dotnet-ef` con Entity Framework Core utilizado por la soluciÃ³n.
+Requiere una versión compatible de "dotnet-ef" con Entity Framework Core.
 
-## 8. EjecuciÃ³n del backend
+▶️ 6. Ejecución del proyecto
 
-Desde la raÃ­z del repositorio:
+Backend
 
-```powershell
+Desde la raíz:
+
 dotnet run --project .\src\Admosa.Api
-```
 
-Comprobar el estado de la API:
+Endpoint de salud local:
 
-```text
 https://localhost:7068/api/health
-```
 
-El endpoint comprueba las dependencias configuradas de base de datos y almacenamiento. Aceptar el certificado HTTPS de desarrollo si el entorno local lo solicita.
+Frontend
 
-## 9. EjecuciÃ³n del frontend
+Abrir una segunda terminal:
 
-Abrir otra terminal:
-
-```powershell
 cd .\src\admosa-web
 npm install
 npm run dev
-```
 
-Abrir:
+Aplicación local:
 
-```text
 http://localhost:5173
-```
 
-Vite redirige las solicitudes `/api` hacia la API local segÃºn `vite.config.js`.
+Vite redirige las solicitudes "/api" hacia el backend local según la configuración de "vite.config.js".
 
-## 10. CompilaciÃ³n y pruebas
+🧪 7. Compilación y pruebas
 
-Desde la raÃ­z:
+Backend
 
-```powershell
 dotnet restore .\Admosa.slnx
 dotnet build .\Admosa.slnx
 dotnet test .\Admosa.slnx
-```
 
-Para el frontend:
+Frontend
 
-```powershell
 cd .\src\admosa-web
 npm run build
 npm run lint
-```
 
-El resultado de las pruebas y del anÃ¡lisis estÃ¡tico debe revisarse en cada cambio. No considerar una advertencia como aprobada sin verificar su impacto y el criterio de CI configurado.
+Se deben revisar los resultados de compilación, pruebas y análisis estático antes de integrar cambios.
 
-## 11. Roles y alcance funcional
+👥 8. Roles y permisos
 
-| Rol | Alcance principal |
-|---|---|
-| `StandardUser` | Gestiona sus propios archivos |
-| `AreaHead` | Consulta archivos propios y de usuarios estÃ¡ndar de su Ã¡rea; elimina los propios |
-| `Manager` | Gestiona archivos propios y de las Ã¡reas que tiene asignadas, conforme a las reglas del backend |
-| `Admin` | AdministraciÃ³n global de usuarios, Ã¡reas, archivos y auditorÃ­a |
+El sistema implementa control de acceso basado en roles y alcance organizacional.
 
-La autorizaciÃ³n se valida en el servidor. Ocultar botones en la interfaz no sustituye los controles de API. Los usuarios desactivados deben perder acceso en las solicitudes autenticadas posteriores; sus archivos e historial se conservan.
+Rol| Permisos principales
+"StandardUser"| Gestiona sus propios archivos.
+"AreaHead"| Consulta archivos propios y de usuarios estándar de su área; elimina los propios.
+"Manager"| Gestiona archivos propios y de las áreas asignadas, conforme a las reglas del backend.
+"Admin"| Administración global de usuarios, áreas, archivos y auditoría.
 
-## 12. Seguridad y manejo de archivos
+La autorización se valida en el backend. La interfaz gráfica no sustituye los controles de seguridad de la API.
 
-- AutenticaciÃ³n mediante ASP.NET Core Identity.
-- Cookie de sesiÃ³n protegida, con atributos de seguridad.
-- Bloqueo y limitaciÃ³n de intentos de inicio de sesiÃ³n.
-- AutorizaciÃ³n centralizada por rol, propietario, estado y alcance de Ã¡rea.
-- ValidaciÃ³n de archivos en servidor, con tamaÃ±o mÃ¡ximo de 20 MB.
-- Extensiones permitidas: PDF, DOCX, XLSX, CSV, TXT, JPG, JPEG y PNG.
+Los usuarios desactivados pierden acceso en las solicitudes autenticadas posteriores. Sus archivos e historial se conservan.
+
+🔐 9. Seguridad
+
+La plataforma incorpora los siguientes controles:
+
+- ASP.NET Core Identity para autenticación.
+- Cookies de sesión protegidas.
+- Bloqueo y limitación de intentos de inicio de sesión.
+- Autorización centralizada por rol, propietario, estado y área.
+- Validación de archivos en el servidor.
+- Tamaño máximo permitido de 20 MB.
 - Identificadores no secuenciales para archivos.
-- Almacenamiento privado; la descarga pasa por la API y por la validaciÃ³n de permisos.
-- EliminaciÃ³n lÃ³gica de registros de archivo.
-- Registro de eventos relevantes de auditorÃ­a.
-- Secretos fuera del repositorio.
+- Almacenamiento privado.
+- Descarga de documentos mediante API con validación de permisos.
+- Eliminación lógica de registros.
+- Registro de eventos relevantes de auditoría.
+- Gestión de secretos fuera del repositorio.
 
-La validaciÃ³n de tipo y contenido no equivale a un antivirus especializado. No se debe afirmar que los archivos pasan por escaneo antimalware.
+Extensiones permitidas
 
-## 13. IntegraciÃ³n y despliegue
+"PDF", "DOCX", "XLSX", "CSV", "TXT", "JPG", "JPEG", "PNG".
 
-El flujo esperado de contribuciÃ³n y entrega es:
+«La validación de tipo y contenido no sustituye un antivirus especializado. La plataforma no debe considerarse equipada con escaneo antimalware.»
 
-1. Crear una rama de trabajo desde `main`.
-2. Implementar el cambio y agregar/actualizar pruebas.
-3. Abrir un pull request.
-4. Ejecutar el pipeline de integraciÃ³n continua: restauraciÃ³n, compilaciÃ³n, pruebas y anÃ¡lisis configurado.
-5. Revisar y aprobar el pull request.
-6. Integrar en `main`.
-7. Desplegar al ambiente de evaluaciÃ³n Ãºnicamente cuando los controles requeridos estÃ©n aprobados.
-8. Ejecutar pruebas smoke despuÃ©s del despliegue.
+🔄 10. Integración continua y despliegue
 
-La API y el frontend estÃ¡n desplegados en Render. El entorno de evaluaciÃ³n utiliza Neon PostgreSQL y Supabase Storage privado. El endpoint `/api/health` reportÃ³ estado saludable para la API y sus dependencias en la Ãºltima validaciÃ³n registrada. Verificar nuevamente antes de una demostraciÃ³n, ya que el ambiente gratuito puede tener suspensiÃ³n o latencia de arranque.
+Flujo de trabajo esperado:
 
-**URL del ambiente de evaluaciÃ³n:**
-- Frontend: https://admosa-web.onrender.com
-- API: https://admosa-api.onrender.com
-- Health check: https://admosa-api.onrender.com/api/health
+1. Crear una rama de trabajo desde "main".
+2. Implementar los cambios.
+3. Agregar o actualizar las pruebas correspondientes.
+4. Crear un Pull Request.
+5. Ejecutar el pipeline de integración continua.
+6. Revisar compilación, pruebas y análisis configurado.
+7. Aprobar e integrar los cambios en "main".
+8. Desplegar al ambiente de evaluación.
+9. Ejecutar pruebas smoke posteriores al despliegue.
 
-## 14. DocumentaciÃ³n relacionada
+Infraestructura desplegada
 
-Consultar la carpeta `docs/` para:
+Servicio| Proveedor
+Frontend| Render
+Backend API| Render
+PostgreSQL| Neon
+Almacenamiento| Supabase Storage
+
+El endpoint "/api/health" reportó estado saludable para la API y sus dependencias en la última validación registrada. Verificar nuevamente antes de una demostración.
+
+📚 11. Documentación técnica
+
+La carpeta "docs/" contiene documentación relacionada con:
 
 - Arquitectura C4 y despliegue.
 - Modelo de datos y relaciones.
-- AutorizaciÃ³n y permisos.
+- Autorización y permisos.
 - Registros de decisiones de arquitectura (ADR).
 - Modelo de amenazas.
-- OperaciÃ³n, respaldo y recuperaciÃ³n.
-- EvoluciÃ³n y escenarios de crecimiento.
+- Operación, respaldo y recuperación.
+- Evolución y escenarios de crecimiento.
 
-Consultar `Documentacion_Tecnica/` para los entregables formales de evaluaciÃ³n.
+Entregables formales
 
-## 15. Datos de prueba y buenas prÃ¡cticas
+La carpeta "Documentacion_Tecnica/" contiene:
 
-- Utilizar Ãºnicamente datos ficticios.
-- No cargar documentos personales ni informaciÃ³n confidencial.
-- No compartir cookies, claves API ni cadenas de conexiÃ³n.
-- No versionar `.env`, archivos de secretos ni artefactos temporales.
-- Mantener el bucket de Supabase privado.
-- Revisar permisos en el backend para cada operaciÃ³n sobre archivos.
-- No ejecutar migraciones destructivas sobre datos que deban conservarse.
-- Verificar el estado del ambiente antes de una demostraciÃ³n o revisiÃ³n tÃ©cnica.
+Documento| Descripción
+"ADMOSA_Manual_Tecnico_v1_4.pdf"| Arquitectura, tecnologías, seguridad, operación y validaciones.
+"ADMOSA_Manual_Usuario_v1.pdf"| Guía de uso de la plataforma.
+"ADMOSA_Plan_Coordinacion_v1_1.pdf"| Planificación, coordinación y estrategia de pruebas.
+"ADMOSA_Backlog_y_Seguimiento_v1_1.xlsx"| Historias, criterios de aceptación, dependencias y seguimiento.
+"Usuarios.xlsx"| Matriz de cuentas de prueba para evaluación.
 
-El archivo `Documentacion_Tecnica/Usuarios.xlsx` contiene las cuentas, correos, roles y contraseÃ±as destinados a las pruebas del entorno de evaluaciÃ³n. Estas credenciales son exclusivamente de prueba, deben utilizarse solo en dicho entorno y no deben reutilizarse en servicios reales. El archivo no debe contener contraseÃ±as personales ni credenciales compartidas con otros sistemas. Si se modifica o regenera alguna cuenta, actualizar la matriz para que coincida con las cuentas activas del entorno.
+⚠️ 12. Consideraciones importantes
 
-## 16. Entregables de documentaciÃ³n
+- Utilizar exclusivamente datos ficticios.
+- No cargar documentos personales ni información confidencial.
+- No compartir cookies, claves API ni cadenas de conexión.
+- No versionar archivos ".env" ni secretos.
+- Mantener privado el bucket de Supabase.
+- Validar permisos en el backend para cada operación.
+- Evitar migraciones destructivas sobre información que deba conservarse.
+- Verificar el ambiente antes de demostraciones técnicas.
 
-La carpeta `Documentacion_Tecnica/` contiene:
+El archivo "Documentacion_Tecnica/Usuarios.xlsx" contiene cuentas destinadas exclusivamente a pruebas. No deben reutilizarse sus credenciales en servicios reales.
 
-- `ADMOSA_Manual_Tecnico_v1_4.pdf`: arquitectura, tecnologÃ­as, seguridad, operaciÃ³n, validaciones funcionales y resultados de CI/CD.
-- `ADMOSA_Manual_Usuario_v1.pdf`: guÃ­a de uso de la plataforma.
-- `ADMOSA_Plan_Coordinacion_v1_1.pdf`: planificaciÃ³n de referencia, coordinaciÃ³n y estrategia de pruebas.
-- `ADMOSA_Backlog_y_Seguimiento_v1_1.xlsx`: historias, criterios de aceptaciÃ³n, dependencias y estado tÃ©cnico conocido.
-- `Usuarios.xlsx`: matriz de cuentas de prueba, correos, roles y contraseÃ±as para el entorno de evaluaciÃ³n.
+📌 13. Alcance del proyecto
 
-Las estimaciones y sprints del plan de coordinaciÃ³n son una propuesta de referencia; no representan horas ni un registro histÃ³rico de trabajo ejecutado por un equipo de cuatro personas.
+ADMOSA corresponde a una prueba técnica de arquitectura, coordinación y desarrollo de sistemas.
+
+La solución busca demostrar:
+
+- Diseño de arquitectura por capas.
+- Desarrollo de API REST.
+- Desarrollo de interfaz web.
+- Persistencia mediante PostgreSQL.
+- Autenticación y autorización.
+- Gestión segura de archivos.
+- Auditoría y trazabilidad.
+- Automatización de compilación y pruebas.
+- Contenerización y despliegue.
+
+Las estimaciones y sprints del plan de coordinación representan una propuesta de referencia y no un registro histórico de horas ejecutadas por un equipo de cuatro personas.
+
+---
+
+ADMOSA – Plataforma de Gestión Segura de Archivos
+
+Proyecto desarrollado como parte de una prueba técnica de arquitectura, coordinación y desarrollo de sistemas.
